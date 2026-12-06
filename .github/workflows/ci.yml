@@ -1,0 +1,36 @@
+name: CI - Healthy Breakfast App
+
+on:
+  push:
+    branches: [ main, develop, "feature/**" ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-validate:
+    name: Validar TypeScript y Compilar con Vite
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verificar versiones de Node y NPM
+        run: |
+          node --version
+          npm --version
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Validar código TypeScript (lint)
+        run: npm run lint
+
+      - name: Compilar versión de producción (Vite build)
+        run: npm run build
